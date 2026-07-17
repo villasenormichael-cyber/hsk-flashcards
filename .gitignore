@@ -1,0 +1,5 @@
+node_modules/
+dist/
+data/page-images/
+*.pdf
+.DS_Store
