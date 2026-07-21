@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { Progress, SessionType } from "../types";
 import { getAvailableWords, getLockedCount, getMissedWords, lessonForPage } from "../selectors";
 import { MAX_PAGE, MIN_PAGE, VOCAB } from "../vocab";
+import { Sparkle } from "./Sparkle";
 
 type Props = {
   progress: Progress;
@@ -30,11 +31,14 @@ export function Home({ progress, onPageChange, onStart, onViewStats, onReset }: 
   return (
     <div className="mx-auto w-full max-w-2xl px-5 py-10 sm:py-14">
       <header className="mb-10">
-        <h1 className="font-hanzi text-3xl tracking-tight">HSK 标准教程 1</h1>
-        <p className="mt-1 text-sm text-muted">Flashcards scoped to how far you've actually read.</p>
+        <div className="flex items-center gap-2.5">
+          <Sparkle size={24} />
+          <h1 className="font-hanzi text-3xl tracking-tight">HSK 标准教程 1</h1>
+        </div>
+        <p className="mt-1.5 text-sm text-muted">Flashcards scoped to how far you've actually read.</p>
       </header>
 
-      <section className="rounded-2xl border border-line bg-surface p-6 shadow-sm">
+      <section className="aura rounded-3xl border border-line bg-surface p-6">
         <label htmlFor="page" className="block text-sm font-medium">
           I've read up to page
         </label>
@@ -50,7 +54,7 @@ export function Home({ progress, onPageChange, onStart, onViewStats, onReset }: 
             max={MAX_PAGE}
             value={currentPage}
             onChange={(e) => onPageChange(clampPage(e.target.value))}
-            className="w-24 rounded-lg border border-line bg-paper px-3 py-2 text-2xl tabular-nums focus:border-accent focus:ring-2 focus:ring-accent/30 focus:outline-none"
+            className="w-24 rounded-lg border border-line bg-paper px-3 py-2 text-2xl tabular-nums focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none"
           />
           <input
             type="range"
@@ -59,7 +63,7 @@ export function Home({ progress, onPageChange, onStart, onViewStats, onReset }: 
             value={currentPage}
             onChange={(e) => onPageChange(clampPage(e.target.value))}
             aria-label="Page read up to"
-            className="h-2 flex-1 cursor-pointer appearance-none rounded-full bg-line accent-accent"
+            className="range-cosmic flex-1"
           />
         </div>
 
@@ -95,7 +99,7 @@ export function Home({ progress, onPageChange, onStart, onViewStats, onReset }: 
                 type="button"
                 disabled={disabled}
                 onClick={() => onStart(type)}
-                className="group flex items-center justify-between rounded-xl border border-line bg-surface px-5 py-4 text-left shadow-sm transition enabled:hover:border-accent enabled:hover:bg-accent-soft disabled:cursor-not-allowed disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+                className="group flex items-center justify-between rounded-2xl border border-line bg-surface px-5 py-4 text-left transition enabled:hover:border-accent enabled:hover:bg-accent-soft disabled:cursor-not-allowed disabled:text-muted focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
               >
                 <span>
                   <span className="block font-medium">{label}</span>
@@ -128,7 +132,7 @@ export function Home({ progress, onPageChange, onStart, onViewStats, onReset }: 
                 onReset();
                 setConfirmingReset(false);
               }}
-              className="rounded-md bg-warm px-3 py-1 text-xs text-white"
+              className="rounded-md bg-warm px-3 py-1 text-xs font-medium text-paper"
             >
               Yes, reset
             </button>

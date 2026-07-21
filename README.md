@@ -38,6 +38,32 @@ Other scripts (from `app/`):
   `hsk1-flashcards:progress:v1`), so progress survives reloads. "Reset all progress" on
   the home screen clears it.
 
+## Design tokens (cosmic theme)
+
+The app uses a dark "cosmic" visual language (deep space-black, violet/fuchsia glows,
+glassy cards, star-dust). **All theme values live in one place — the `@theme{}` block in
+[`app/src/index.css`](app/src/index.css). Edit there to retheme the whole app.** Tailwind
+v4 turns each `--color-*` token into utility classes (`bg-surface`, `text-accent`, …).
+
+| Token | Role |
+|---|---|
+| `--color-paper` | page base (near-black) |
+| `--color-surface` / `--color-elevated` / `--color-card-solid` | glass card / nested panel / opaque flashcard face |
+| `--color-line` / `--color-divider` / `--color-track` | borders / list rules / progress+slider channels |
+| `--color-ink` / `--color-muted` | near-white text / muted lavender-gray |
+| `--color-accent` / `--color-accent-deep` / `--color-highlight` | violet / deep violet / fuchsia |
+| `--color-accent-soft` | violet hover & "correct" panel |
+| `--color-warm` / `--color-warm-soft` | coral for destructive & "still learning" / quiz-wrong panel |
+| `--gradient-brand` / `--glow-violet` | violet→fuchsia gradient / halo color |
+
+The same file also defines the reusable effect classes: `.aura` (card halo), `.card-face`
+(opaque flashcard backdrop — keeps hanzi crisp inside the glow), `.glow-violet` (button
+halo), `.bg-brand` (gradient fill), `.range-cosmic` (dark slider), and the fixed
+`body::before` starfield/glow layer. The UI font is self-hosted **Space Grotesk**
+(`app/src/assets/fonts/`, bundled — no CDN); Chinese keeps the system CJK stack
+(`.font-hanzi`). The `✦` brand mark lives in [`app/src/components/Sparkle.tsx`](app/src/components/Sparkle.tsx)
+and as an inline-SVG favicon in [`app/index.html`](app/index.html).
+
 ## Pronunciation audio (ElevenLabs)
 
 Each flashcard (and the quiz reveal) has a 🔊 button that plays the word spoken in

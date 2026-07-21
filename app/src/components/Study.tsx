@@ -82,7 +82,7 @@ export function Study({ words, progress, sessionType, onGrade, onExit }: Props) 
         {missed.length > 0 && (
           <div className="mt-8">
             <h3 className="text-sm font-medium text-muted uppercase tracking-wide">Still learning</h3>
-            <ul className="mt-3 divide-y divide-line rounded-xl border border-line bg-surface">
+            <ul className="mt-3 divide-y divide-divider rounded-xl border border-line bg-elevated">
               {missed.map(({ word: w }) => (
                 <li key={w.id} className="flex items-baseline gap-3 px-4 py-3">
                   <span className="font-hanzi text-2xl">{w.hanzi}</span>
@@ -98,7 +98,7 @@ export function Study({ words, progress, sessionType, onGrade, onExit }: Props) 
           <button
             type="button"
             onClick={onExit}
-            className="rounded-lg bg-accent px-5 py-2.5 text-sm text-white hover:opacity-90 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+            className="glow-violet rounded-full bg-ink px-6 py-2.5 text-sm font-medium text-paper hover:opacity-95 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
           >
             Back to home
           </button>
@@ -114,9 +114,9 @@ export function Study({ words, progress, sessionType, onGrade, onExit }: Props) 
           ← Home
         </button>
         <div className="flex-1">
-          <div className="h-1.5 overflow-hidden rounded-full bg-line">
+          <div className="h-1.5 overflow-hidden rounded-full bg-track">
             <div
-              className="h-full rounded-full bg-accent transition-[width] duration-300"
+              className="bg-brand h-full rounded-full transition-[width] duration-300"
               style={{ width: `${(index / queue.length) * 100}%` }}
             />
           </div>
@@ -127,7 +127,7 @@ export function Study({ words, progress, sessionType, onGrade, onExit }: Props) 
       </div>
 
       {isQuiz ? (
-        <div className="rounded-2xl border border-line bg-surface p-8 shadow-sm">
+        <div className="aura rounded-3xl border border-line bg-surface p-8">
           <p className="text-xs tracking-wide text-muted uppercase">Type the pinyin</p>
           <p className="mt-4 text-3xl">{word.english}</p>
           {word.pos && <p className="mt-1 text-sm italic text-muted">{word.pos}</p>}
@@ -147,11 +147,11 @@ export function Study({ words, progress, sessionType, onGrade, onExit }: Props) 
               readOnly={checked !== null}
               placeholder="e.g. nu er  (tone marks optional)"
               aria-label="Your pinyin answer"
-              className="w-full rounded-lg border border-line bg-paper px-4 py-3 text-xl focus:border-accent focus:ring-2 focus:ring-accent/30 focus:outline-none"
+              className="w-full rounded-lg border border-line bg-paper px-4 py-3 text-xl focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none"
             />
 
             {checked !== null && (
-              <div className={`mt-4 rounded-lg px-4 py-3 ${checked ? "bg-accent-soft" : "bg-orange-50"}`}>
+              <div className={`mt-4 rounded-lg border border-line px-4 py-3 ${checked ? "bg-accent-soft" : "bg-warm-soft"}`}>
                 <div className="flex items-center justify-between gap-3">
                   <p className="text-sm font-medium">{checked ? "Correct" : "Not quite"}</p>
                   <SpeakerButton id={word.id} className="size-8" />
@@ -165,7 +165,7 @@ export function Study({ words, progress, sessionType, onGrade, onExit }: Props) 
 
             <button
               type="submit"
-              className="mt-5 w-full rounded-lg bg-accent px-5 py-3 text-white hover:opacity-90 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+              className="glow-violet mt-5 w-full rounded-full bg-ink px-5 py-3 font-medium text-paper hover:opacity-95 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
             >
               {checked === null ? "Check" : "Next"}
             </button>
@@ -185,7 +185,7 @@ export function Study({ words, progress, sessionType, onGrade, onExit }: Props) 
               type="button"
               disabled={!flipped}
               onClick={() => advance(false)}
-              className="rounded-lg border border-line bg-surface px-5 py-3 text-sm font-medium transition enabled:hover:border-warm enabled:hover:text-warm disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+              className="rounded-full border border-line bg-surface px-5 py-3 text-sm font-medium transition enabled:hover:border-warm enabled:hover:text-warm disabled:cursor-not-allowed disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
             >
               Still learning <span className="text-xs text-muted">(2)</span>
             </button>
@@ -193,9 +193,9 @@ export function Study({ words, progress, sessionType, onGrade, onExit }: Props) 
               type="button"
               disabled={!flipped}
               onClick={() => advance(true)}
-              className="rounded-lg bg-accent px-5 py-3 text-sm font-medium text-white transition enabled:hover:opacity-90 disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+              className="glow-violet rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper transition enabled:hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
             >
-              Got it <span className="text-xs opacity-80">(1)</span>
+              Got it <span className="text-xs opacity-60">(1)</span>
             </button>
           </div>
 
