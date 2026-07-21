@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Progress, SessionType, Word } from "../types";
 import { buildQueue, pinyinMatches } from "../selectors";
+import { playWord } from "../audio";
 import { Flashcard } from "./Flashcard";
+import { SpeakerButton } from "./SpeakerButton";
 
 type Props = {
   words: Word[];
@@ -51,6 +53,8 @@ export function Study({ words, progress, sessionType, onGrade, onExit }: Props) 
       } else if (e.key === "ArrowLeft") {
         setFlipped(false);
         setIndex((i) => Math.max(0, i - 1));
+      } else if (e.key === "p" || e.key === "P") {
+        playWord(word.id);
       } else if (flipped && (e.key === "1" || e.key === "2")) {
         advance(e.key === "1");
       }
@@ -148,7 +152,10 @@ export function Study({ words, progress, sessionType, onGrade, onExit }: Props) 
 
             {checked !== null && (
               <div className={`mt-4 rounded-lg px-4 py-3 ${checked ? "bg-accent-soft" : "bg-orange-50"}`}>
-                <p className="text-sm font-medium">{checked ? "Correct" : "Not quite"}</p>
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-sm font-medium">{checked ? "Correct" : "Not quite"}</p>
+                  <SpeakerButton id={word.id} className="size-8" />
+                </div>
                 <p className="mt-1 flex items-baseline gap-3">
                   <span className="font-hanzi text-2xl">{word.hanzi}</span>
                   <span className="text-lg text-accent">{word.pinyin}</span>

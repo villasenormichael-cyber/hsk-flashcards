@@ -1,0 +1,2 @@
+# Generated pronunciation MP3s land here (one per word id, e.g. L01-01.mp3).
+# Run `node scripts/generate-audio.mjs` from the repo root to create them.

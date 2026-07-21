@@ -3,3 +3,7 @@ dist/
 data/page-images/
 *.pdf
 .DS_Store
+
+# Local credentials — never commit. Used only by scripts/generate-audio.mjs.
+.env
+.env.local

@@ -1,4 +1,5 @@
 import type { Word } from "../types";
+import { SpeakerButton } from "./SpeakerButton";
 
 type Props = {
   word: Word;
@@ -9,7 +10,8 @@ type Props = {
 
 export function Flashcard({ word, flipped, showPinyinOnFront, onFlip }: Props) {
   return (
-    <div className="flip-scene w-full">
+    <div className="flip-scene relative w-full">
+      <SpeakerButton id={word.id} className="absolute top-3 right-3 z-10 shadow-sm" />
       <button
         type="button"
         onClick={onFlip}
