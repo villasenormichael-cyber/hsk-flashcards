@@ -38,6 +38,42 @@ Other scripts (from `app/`):
   `hsk1-flashcards:progress:v1`), so progress survives reloads. "Reset all progress" on
   the home screen clears it.
 
+## Pronunciation audio (ElevenLabs)
+
+Each flashcard (and the quiz reveal) has a 🔊 button that plays the word spoken in
+Mandarin; in flashcard mode the `P` key plays the current word. Audio is served as
+pre-generated static MP3s in `app/public/audio/<word-id>.mp3` — the app never calls
+ElevenLabs at runtime, so **no API key ever ships to the browser.**
+
+### One-time setup
+
+1. Put your ElevenLabs key where the script can read it — either export it, or copy
+   `.env.example` to `.env` (which is gitignored) and fill it in:
+
+   ```bash
+   cp .env.example .env      # then edit .env and set ELEVENLABS_API_KEY=...
+   ```
+
+2. Generate the MP3s (run from the repo root):
+
+   ```bash
+   node scripts/generate-audio.mjs          # only words without a file yet
+   node scripts/generate-audio.mjs --force  # regenerate everything
+   ```
+
+   Defaults to the `eleven_multilingual_v2` model. Override the voice or model with
+   `ELEVENLABS_VOICE_ID` / `ELEVENLABS_MODEL_ID` (in `.env` or the environment).
+
+3. Commit the generated files and push — the deploy workflow ships them with the site:
+
+   ```bash
+   git add app/public/audio && git commit -m "Add pronunciation audio" && git push
+   ```
+
+Until the files exist, the speaker button shows a muted icon and does nothing (there is
+no browser-speech fallback). Add words later? Re-run step 2 — it only generates the new
+ones.
+
 ## The data
 
 `data/vocab.json` is the whole dataset — one row per New Word, all 15 lessons

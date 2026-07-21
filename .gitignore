@@ -7,3 +7,6 @@ data/page-images/
 # Local credentials — never commit. Used only by scripts/generate-audio.mjs.
 .env
 .env.local
+
+# TypeScript incremental build cache
+app/*.tsbuildinfo

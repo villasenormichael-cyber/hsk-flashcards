@@ -1,1 +1,0 @@
-{"root":["./src/app.tsx","./src/audio.ts","./src/main.tsx","./src/selectors.test.ts","./src/selectors.ts","./src/storage.ts","./src/types.ts","./src/vite-env.d.ts","./src/vocab.ts","./src/components/flashcard.tsx","./src/components/home.tsx","./src/components/speakerbutton.tsx","./src/components/stats.tsx","./src/components/study.tsx"],"version":"5.8.3"}
