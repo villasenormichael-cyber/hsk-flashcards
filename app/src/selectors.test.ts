@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { getAvailableWords, getLockedCount, getWordsByLesson, nextBox, pinyinMatches } from "./selectors";
-import type { Word } from "./types";
+import { getAvailableWords, getLockedCount, getMissedWords, getWordsByLesson, nextBox, pinyinMatches } from "./selectors";
+import type { Progress, Word } from "./types";
 
 const word = (id: string, lesson: number, page: number): Word => ({
   id,
@@ -56,6 +56,29 @@ describe("getLockedCount", () => {
 describe("getWordsByLesson", () => {
   it("scopes by lesson as a fallback filter", () => {
     expect(getWordsByLesson(VOCAB, 2).map((w) => w.id)).toEqual(["a", "b", "c"]);
+  });
+});
+
+describe("getMissedWords", () => {
+  const progress = (wordStats: Progress["wordStats"]): Progress => ({ currentPage: 999, wordStats });
+
+  it("is empty when nothing has been reviewed (unseen box-1 defaults don't count)", () => {
+    expect(getMissedWords(VOCAB, progress({}))).toEqual([]);
+  });
+
+  it("includes a word just marked 'Still learning' (seen, box 1)", () => {
+    const p = progress({ a: { box: 1, seenCount: 1, correctCount: 0, lastSeen: 1 } });
+    expect(getMissedWords(VOCAB, p).map((w) => w.id)).toEqual(["a"]);
+  });
+
+  it("excludes a word marked 'Got it' (seen, box >= 2)", () => {
+    const p = progress({ a: { box: 2, seenCount: 1, correctCount: 1, lastSeen: 1 } });
+    expect(getMissedWords(VOCAB, p)).toEqual([]);
+  });
+
+  it("re-includes a word bumped up then missed again (back to box 1)", () => {
+    const p = progress({ a: { box: 1, seenCount: 3, correctCount: 1, lastSeen: 3 } });
+    expect(getMissedWords(VOCAB, p).map((w) => w.id)).toEqual(["a"]);
   });
 });
 

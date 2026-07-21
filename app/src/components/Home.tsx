@@ -13,7 +13,7 @@ type Props = {
 
 const SESSIONS: { type: SessionType; label: string; hint: string }[] = [
   { type: "flashcards", label: "Flashcards", hint: "See the character, recall the meaning" },
-  { type: "review", label: "Review missed", hint: "Only words still in box 1–2" },
+  { type: "review", label: "Review missed", hint: "Words you marked “Still learning”" },
   { type: "quiz", label: "Quiz", hint: "See English, type the pinyin" },
 ];
 

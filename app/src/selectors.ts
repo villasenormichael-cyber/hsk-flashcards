@@ -64,9 +64,18 @@ export function shuffle<T>(items: T[]): T[] {
   return out;
 }
 
-/** Words still shaky: box 1–2. */
+/**
+ * Words whose most recent self-report was "Still learning".
+ * "Still learning" resets a word to box 1; "Got it" always pushes it to box >= 2.
+ * So a seen word sitting in box 1 is exactly one you last marked "Still learning".
+ * (Unseen words default to box 1 too, hence the seenCount guard — otherwise the
+ * whole deck would count as "missed" and marking a card would appear to do nothing.)
+ */
 export function getMissedWords(words: Word[], progress: Progress): Word[] {
-  return words.filter((w) => statFor(progress, w.id).box <= 2);
+  return words.filter((w) => {
+    const s = statFor(progress, w.id);
+    return s.seenCount > 0 && s.box === 1;
+  });
 }
 
 export function getMasteredWords(words: Word[], progress: Progress): Word[] {
