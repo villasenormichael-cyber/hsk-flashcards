@@ -32,8 +32,8 @@ export function Home({ progress, onPageChange, onStart, onViewStats, onReset }: 
     <div className="mx-auto w-full max-w-2xl px-5 py-10 sm:py-14">
       <header className="mb-10">
         <div className="flex items-center gap-2.5">
-          <Sparkle size={24} />
-          <h1 className="font-hanzi text-3xl tracking-tight">HSK 标准教程 1</h1>
+          <Sparkle size={24} className="shrink-0" />
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Mini Mark companion</h1>
         </div>
         <p className="mt-1.5 text-sm text-muted">Flashcards scoped to how far you've actually read.</p>
       </header>
@@ -77,7 +77,7 @@ export function Home({ progress, onPageChange, onStart, onViewStats, onReset }: 
           ) : (
             <span className="text-muted">no lessons reached yet</span>
           )}
-          {locked > 0 && <span className="ml-auto text-muted">{locked} still locked</span>}
+          {locked > 0 && <span className="text-muted sm:ml-auto">{locked} still locked</span>}
         </div>
       </section>
 

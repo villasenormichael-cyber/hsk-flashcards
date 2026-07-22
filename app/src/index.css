@@ -54,6 +54,13 @@ body,
   height: 100%;
 }
 
+/* Card auras bleed past their cards (negative inset); on narrow screens that would
+   push past the viewport and cause a sideways scroll. Clip the horizontal overflow. */
+html,
+body {
+  overflow-x: hidden;
+}
+
 body {
   background: var(--color-paper);
   color: var(--color-ink);

@@ -7,7 +7,7 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig(({ command }) => ({
   // Served from https://<user>.github.io/hsk-flashcards/ in production,
   // but from the root in local dev.
-  base: command === "build" ? "/hsk-flashcards/" : "/",
+  base: command === "build" ? "/mini-mark-companion/" : "/",
   plugins: [react(), tailwindcss()],
   server: {
     fs: { allow: [".."] },

@@ -1,4 +1,4 @@
-# HSK1 Flashcards
+# Mini Mark companion
 
 A personal flashcard app for *HSK Standard Course 1*. The deck is scoped to how far
 you've actually read: you tell it the page you've reached, and it only shows words
