@@ -118,6 +118,14 @@ body::before {
   pointer-events: none;
 }
 
+/* Stronger halo for the hero flashcard — clearly glows while you read. */
+.aura-strong::after {
+  inset: -22%;
+  background: radial-gradient(closest-side, rgba(168, 85, 247, 0.65), rgba(232, 121, 249, 0.24) 52%, transparent 74%);
+  filter: blur(50px);
+  opacity: 1;
+}
+
 /* Flashcard face: opaque dark backdrop so the aura frames but never washes over the hanzi. */
 .card-face {
   background: var(--color-card-solid);

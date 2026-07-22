@@ -10,7 +10,7 @@ type Props = {
 
 export function Flashcard({ word, flipped, showPinyinOnFront, onFlip }: Props) {
   return (
-    <div className="flip-scene aura relative w-full">
+    <div className="flip-scene aura aura-strong relative w-full">
       <SpeakerButton id={word.id} className="absolute top-3 right-3 z-10" />
       <button
         type="button"
